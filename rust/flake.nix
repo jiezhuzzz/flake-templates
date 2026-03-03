@@ -55,15 +55,15 @@
     devShells = forEachSupportedSystem (
       {pkgs}: {
         default = pkgs.mkShell {
-          packages = with pkgs; [
-            (fenix.complete.withComponents [
+          packages = [
+            (pkgs.fenix.complete.withComponents [
               "cargo"
               "clippy"
               "rust-src"
               "rustc"
               "rustfmt"
             ])
-            rust-analyzer-nightly
+            pkgs.rust-analyzer-nightly
           ];
         };
       }
